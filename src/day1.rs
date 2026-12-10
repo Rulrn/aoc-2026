@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::{cmp::Reverse, collections::HashMap};
 
 pub fn run() {
     let inputs = vec![
@@ -116,12 +116,10 @@ pub fn run() {
         598,
     ];
 
-    let mut h: HashMap<i32, usize> = HashMap::new();
-
-    // or for &v in &inputs
-    for v in inputs.iter().copied() {
+    let h = inputs.iter().copied().fold(HashMap::new(), |mut h, v| {
         *h.entry(v).or_insert(0) += 1;
-    }
+        h
+    });
 
     let n = 3;
 
@@ -129,13 +127,15 @@ pub fn run() {
     let mut l: Vec<_> = h.iter().collect();
 
     // Maxs
-    l.sort_by(|(ka, va), (kb, vb)| vb.cmp(va).then_with(|| kb.cmp(ka)));
+    // l.sort_by(|(ka, va), (kb, vb)| vb.cmp(va).then_with(|| kb.cmp(ka)));
+    l.sort_by_key(|&(_, va)| va);
 
     let product_max: i32 = l.iter().take(n).map(|(k, _)| **k).product();
     println!("product max: {:?}", product_max);
 
     // Mins
-    l.sort_by(|(ka, va), (kb, vb)| va.cmp(vb).then_with(|| ka.cmp(kb)));
+    // l.sort_by(|(ka, va), (kb, vb)| va.cmp(vb).then_with(|| ka.cmp(kb)));
+    l.sort_by_key(|&(_, va)| Reverse(va));
 
     let product_min: i32 = l.iter().take(n).map(|(k, _)| **k).product();
     println!("produt min: {:?}", product_min);
