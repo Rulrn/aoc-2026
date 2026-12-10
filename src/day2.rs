@@ -1,4 +1,4 @@
-use std::{cmp::Reverse, collections::HashMap};
+use std::{cmp::Reverse, collections::HashMap, time::Instant};
 
 // order is roygbv
 
@@ -29,8 +29,6 @@ fn rearange_prog(prog: &str) -> String {
         h
     });
 
-    println!("{:?}", counts);
-
     let mut res = String::new();
 
     let mut keys_sorted: Vec<_> = keys.keys().copied().collect();
@@ -45,8 +43,6 @@ fn rearange_prog(prog: &str) -> String {
         }
     }
 
-    println!("{}", res);
-
     res
 }
 
@@ -56,14 +52,17 @@ pub fn run() {
     let prog = "ryyrbvbrorovryoboroborobvyvvvyyryvroyrboooyyooovbrroroobororrobobooyobrvobyovorovbrvbborvoobvroorrvroyoovvbbvooorrvobyvobvyrobbobrrbyorovbyvrbrrbooryyryrrrrovoyooorrboboyvyorbbooorvborvyyborbboroyrvrrrovrboorrovbrvbrobbvbrrrroorovvoyrrbvoorovvoboorvrrboooybrbrrrooorryrooorbryrorovyyryoyrvrrobbbbovvvorrooroyorovoyryvbvobrbvyorobvyvvyrovrrvvbvbyovvyorrrbyrybyrrrvrrovrovorryoyyrryoorbobrrvovyvrbobrvbvrobrovrbbyoryyoobvorrvboybbobrroyvorooyyovrbbvbyovovooyvbrobobbbyybbrvvrvyrrobbbooovoyovrovbobyvvyrooobyrbvrobvooybvbborooryrbbrvbybrrbroorvbyyyrbvrbyororyrryrrrroyoorryvvyoorbovrvrvbyryvboboroorovvbyryoboroobbbybbovyvorbrvorooovyrbbvoyobvrvvboorroooyyrrbrobyvvbobryorybrbbrrborvybrbroovrbvvrvbvrvrrobovvovoyrrrbyryvooyrobvrboroororovorvrrrorvyoorovvbvrborbrbobrovobvybrovvbboyoooyroorrvroyryvbvoorvbbrbbbbyyryyrovyybororbbrrovvrrvvrrvryoyorororoobvbrboobvvyrbyvbrvrorbvoyyoorovbvybbyoyrrrbvvyvvvboorrrvoyryrvrrrybbvyoybrbbvrvyoobybovroboovororyrbrrboyyvyobrvvvorbobbvybryobrybvooobvroobrrorvyryvobooovbrobrrrvrbyrbbrrvorvvryoyrrrorbvbrbbbovroyvoorooorbvybbobvyyryrvovobrbboy";
 
     // compute distance
-    // let tests = vec!["roygbv", "vbgyor", "vvvvvv"];
-    // for t in tests {
-    //     println!("{}: {}", t, compute_distance(t))
-    // }
+    println!("COMPUTE DSITANCE, Testing on some data:");
 
-    // println!("prog: {}", compute_distance(prog));
+    let tests = vec!["roygbv", "vbgyor", "vvvvvv"];
+    for t in tests {
+        println!("{}: {}", t, compute_distance(t))
+    }
+
+    println!("prog: {}", compute_distance(prog));
 
     // rearange
+    println!("WITH REARANGEMENT, Testing on some data:");
     let tests = vec!["rybryb", "vrvbvg", "groovyyoyo", "roygbvroygbvroygbv"];
     for t in tests {
         println!("{}: {}", t, compute_distance(rearange_prog(t).as_str()))
